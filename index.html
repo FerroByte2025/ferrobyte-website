@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FerroByte Technologies – NetSuite, Cloud &amp; ERP Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FFFFFF;--bg-alt:#F5F8FE;--bg-deep:#EBF0FA;
+  --navy:#1A2F5E;--blue:#1862D4;--blue-lt:#E8F0FD;--blue-mid:#4A90E2;
+  --text:#1A2F5E;--muted:#5A6E90;--border:#D8E2F0;--border-lt:#EEF2FA;
+  --green:#0B7A52;--green-lt:#E6F5EF;
+  --shadow:0 2px 12px rgba(26,47,94,0.08);--shadow-md:0 6px 28px rgba(26,47,94,0.12);
+  --radius:8px;--radius-lg:12px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:80px;gap:1rem;}
+.logo-area{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-img{width:40px;height:40px;object-fit:contain;border-radius:6px;}
+.logo-placeholder{width:40px;height:40px;background:var(--blue);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:0.85rem;color:#fff;letter-spacing:-0.02em;flex-shrink:0;}
+.logo-text{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.15rem;color:var(--navy);letter-spacing:-0.02em;line-height:1;}
+.logo-text span{color:var(--blue);}
+.logo-sub{font-size:0.6rem;color:var(--muted);font-weight:500;letter-spacing:0.04em;display:block;margin-top:1px;}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.855rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--blue);}
+.nav-cta{background:var(--blue)!important;color:#fff!important;padding:.42rem 1.1rem;border-radius:var(--radius);font-weight:600!important;font-size:0.8rem!important;}
+.nav-cta:hover{opacity:.88;}
+.hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .3s;}
+
+/* HERO */
+.hero{padding:130px 5% 90px;background:linear-gradient(160deg,#F0F5FF 0%,#FFFFFF 55%);border-bottom:1px solid var(--border-lt);}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-lt);border:1px solid #C4D9F8;color:var(--blue);font-size:0.72rem;font-weight:600;padding:5px 12px;border-radius:20px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-badge::before{content:'';width:6px;height:6px;background:#22C87A;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.hero h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.03em;color:var(--navy);margin-bottom:1.2rem;}
+.hero h1 .hl{color:var(--blue);}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:540px;margin-bottom:2rem;line-height:1.8;}
+.hero-pos{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.95rem;color:var(--navy);border-left:3px solid var(--blue);padding:.5rem 0 .5rem 1rem;margin-bottom:2rem;background:var(--blue-lt);border-radius:0 var(--radius) var(--radius) 0;padding-right:1rem;}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;font-weight:600;font-size:.875rem;padding:.8rem 1.75rem;border-radius:var(--radius);text-decoration:none;display:inline-block;transition:opacity .2s,transform .15s;border:none;cursor:pointer;}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px);}
+.btn-ghost{border:1.5px solid var(--border);color:var(--navy);font-weight:500;font-size:.875rem;padding:.78rem 1.75rem;border-radius:var(--radius);text-decoration:none;display:inline-block;transition:border-color .2s,background .2s;}
+.btn-ghost:hover{border-color:var(--blue);background:var(--blue-lt);}
+/* SEARCH CARD */
+.search-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-md);}
+.search-card h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:1rem;}
+.search-wrap{display:flex;gap:8px;margin-bottom:.75rem;}
+#heroSearch{flex:1;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.875rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color .2s;}
+#heroSearch:focus{border-color:var(--blue);}
+.search-btn{background:var(--blue);color:#fff;border:none;padding:.7rem 1.1rem;border-radius:var(--radius);cursor:pointer;font-size:.875rem;font-weight:600;white-space:nowrap;}
+.search-results{font-size:.82rem;color:var(--muted);min-height:28px;}
+.quick-searches{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem;}
+.qs-tag{background:var(--bg-alt);border:1px solid var(--border);color:var(--muted);font-size:.75rem;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.qs-tag:hover{background:var(--blue-lt);border-color:var(--blue);color:var(--blue);}
+.hero-stats{display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;}
+.stat-item .stat-num{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;color:var(--navy);}
+.stat-item .stat-num span{color:var(--blue);}
+.stat-item .stat-label{font-size:.75rem;color:var(--muted);}
+
+/* SECTION COMMON */
+.section-pad{padding:90px 5%;}
+.section-header{text-align:center;max-width:680px;margin:0 auto 3.5rem;}
+.section-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:.75rem;}
+.section-header h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.7rem,3vw,2.6rem);color:var(--navy);line-height:1.15;letter-spacing:-.025em;margin-bottom:.9rem;}
+.section-header p{color:var(--muted);font-size:.95rem;}
+.max-w{max-width:1200px;margin:0 auto;}
+
+/* SERVICES */
+.services-wrap{background:var(--bg-alt);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;max-width:1200px;margin:0 auto;}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:box-shadow .25s,transform .25s,border-color .25s;position:relative;overflow:hidden;}
+.svc-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);border-color:var(--blue-mid);}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);opacity:0;transition:opacity .25s;}
+.svc-card:hover::before{opacity:1;}
+.svc-icon{width:44px;height:44px;background:var(--blue-lt);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1rem;}
+.svc-card h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:.97rem;color:var(--navy);margin-bottom:.5rem;}
+.svc-card p{font-size:.845rem;color:var(--muted);line-height:1.65;margin-bottom:.9rem;}
+.svc-list{list-style:none;margin-bottom:1rem;}
+.svc-list li{font-size:.8rem;color:var(--muted);padding:3px 0 3px 14px;position:relative;}
+.svc-list li::before{content:'›';position:absolute;left:0;color:var(--blue);font-weight:700;}
+.outcome-tag{display:flex;align-items:flex-start;gap:7px;background:var(--green-lt);border-left:2px solid var(--green);padding:.55rem .7rem;border-radius:0 var(--radius) var(--radius) 0;font-size:.78rem;color:var(--green);font-weight:500;}
+
+/* PRODUCTS */
+.products-wrap{background:#fff;}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:1100px;margin:0 auto;}
+.product-main{background:linear-gradient(135deg,var(--navy) 0%,#2A4A8F 100%);border-radius:var(--radius-lg);padding:2.5rem;color:#fff;}
+.product-main h3{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:.5rem;}
+.product-main .ptag{display:inline-block;background:rgba(255,255,255,0.15);color:#E0ECFF;font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;}
+.product-main p{font-size:.9rem;color:#BED0F0;line-height:1.75;margin-bottom:1.5rem;}
+.product-features{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.pf-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#C8DDFF;}
+.pf-item::before{content:'✓';color:#22C87A;font-weight:700;flex-shrink:0;}
+.suiteapps-grid{display:grid;grid-template-columns:1fr;gap:.85rem;}
+.suiteapp-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:1rem;transition:border-color .2s,background .2s;}
+.suiteapp-card:hover{border-color:var(--blue-mid);background:var(--blue-lt);}
+.sa-icon{width:38px;height:38px;background:var(--blue-lt);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.sa-text h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:2px;}
+.sa-text p{font-size:.8rem;color:var(--muted);line-height:1.55;}
+
+/* WHY */
+.why-wrap{background:var(--bg-alt);border-top:1px solid var(--border-lt);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;margin:0 auto;align-items:center;}
+.why-left h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.8rem,2.8vw,2.5rem);color:var(--navy);line-height:1.12;letter-spacing:-.025em;margin-bottom:1rem;}
+.why-left h2 em{font-style:normal;color:var(--blue);}
+.why-left p{color:var(--muted);font-size:.93rem;line-height:1.8;}
+.why-items{display:flex;flex-direction:column;gap:.9rem;}
+.why-item{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.25rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);transition:border-color .2s,box-shadow .2s;}
+.why-item:hover{border-color:var(--blue-mid);box-shadow:var(--shadow);}
+.check-circle{width:30px;height:30px;background:var(--blue-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:.85rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.why-item-text strong{font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);display:block;margin-bottom:2px;}
+.why-item-text span{font-size:.8rem;color:var(--muted);}
+
+/* USE CASES */
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto;}
+.case-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:box-shadow .2s,border-color .2s;}
+.case-card:hover{box-shadow:var(--shadow-md);border-color:var(--blue-mid);}
+.case-num{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;display:block;margin-bottom:.75rem;}
+.case-card h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:.97rem;color:var(--navy);margin-bottom:.5rem;}
+.case-card p{font-size:.84rem;color:var(--muted);margin-bottom:.9rem;}
+.result-pill{display:inline-block;background:var(--green-lt);border:1px solid #B8E8D4;color:var(--green);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:20px;}
+
+/* ABOUT */
+.about-wrap{background:var(--navy);}
+.about-inner{max-width:900px;margin:0 auto;text-align:center;}
+.about-inner .section-tag{color:#7BB3FF;}
+.about-inner h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.8rem);color:#fff;line-height:1.12;letter-spacing:-.025em;margin-bottom:1.5rem;}
+.about-inner h2 em{font-style:normal;color:#5BB8FF;}
+.about-body{font-size:1rem;color:#8FAFD8;line-height:1.85;max-width:720px;margin:0 auto 2rem;}
+.expertise-box{border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);border-radius:var(--radius-lg);padding:2rem;text-align:left;}
+.expertise-box h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:.7rem;}
+.expertise-box p{color:#8FAFD8;font-size:.9rem;line-height:1.8;}
+.taglines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:2rem;}
+.tagline-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:.9rem 1rem;font-size:.82rem;color:#A8C4E8;font-style:italic;text-align:center;}
+
+/* JOIN US */
+.join-wrap{background:var(--bg-alt);border-top:1px solid var(--border-lt);}
+.join-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.join-left h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.5rem);color:var(--navy);line-height:1.12;letter-spacing:-.025em;margin-bottom:1rem;}
+.join-left h2 em{font-style:normal;color:var(--blue);}
+.join-left p{color:var(--muted);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;}
+.join-perks{display:flex;flex-direction:column;gap:.75rem;}
+.perk{display:flex;align-items:flex-start;gap:.9rem;}
+.perk-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+.perk-text strong{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:var(--navy);display:block;}
+.perk-text span{font-size:.82rem;color:var(--muted);}
+.join-cta-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow);}
+.join-cta-card h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.15rem;color:var(--navy);margin-bottom:.5rem;}
+.join-cta-card p{font-size:.875rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.7;}
+.openings-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.5rem;}
+.opening{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);}
+.opening span{font-size:.85rem;color:var(--navy);font-weight:500;}
+.opening .badge{font-size:.7rem;color:var(--blue);font-weight:600;background:var(--blue-lt);padding:3px 8px;border-radius:12px;}
+
+/* CONTACT */
+.contact-wrap{background:#fff;border-top:1px solid var(--border-lt);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1100px;margin:0 auto;align-items:start;}
+.contact-info h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(1.6rem,2.8vw,2.3rem);color:var(--navy);margin-bottom:.5rem;letter-spacing:-.025em;}
+.contact-info>p{color:var(--muted);font-size:.93rem;margin-bottom:2rem;}
+.contact-details{display:flex;flex-direction:column;gap:1.1rem;}
+.cd-item{display:flex;align-items:flex-start;gap:1rem;}
+.cd-icon{width:40px;height:40px;background:var(--blue-lt);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cd-text strong{font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;color:var(--navy);display:block;margin-bottom:2px;}
+.cd-text span,.cd-text a{font-size:.86rem;color:var(--muted);text-decoration:none;line-height:1.65;}
+.cd-text a:hover{color:var(--blue);}
+.contact-form-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;}
+.contact-form-card h3{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.1rem;color:var(--navy);margin-bottom:1.25rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;letter-spacing:.02em;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.875rem;font-family:'Inter',sans-serif;color:var(--text);background:#fff;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--blue);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-submit{width:100%;padding:.85rem;background:var(--blue);color:#fff;border:none;border-radius:var(--radius);font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:opacity .2s;}
+.form-submit:hover{opacity:.88;}
+
+/* BANNER */
+.pos-banner{padding:70px 5%;background:var(--blue-lt);border-top:1px solid #C4D9F8;border-bottom:1px solid #C4D9F8;text-align:center;}
+.pos-banner blockquote{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,2.5vw,2rem);font-weight:700;color:var(--navy);max-width:780px;margin:0 auto;line-height:1.35;quotes:none;}
+.pos-banner blockquote em{font-style:normal;color:var(--blue);}
+
+/* FOOTER */
+footer{background:var(--navy);padding:3rem 5%;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;}
+.footer-logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;}
+.footer-logo span{color:#5BB8FF;}
+.footer-tagline{font-size:.78rem;color:#6A88B8;margin-top:2px;}
+footer p{font-size:.78rem;color:#6A88B8;}
+.footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap;}
+.footer-links a{color:#6A88B8;text-decoration:none;font-size:.78rem;transition:color .2s;}
+.footer-links a:hover{color:#5BB8FF;}
+
+/* CHATBOT */
+.chat-btn{position:fixed;bottom:28px;right:28px;z-index:1000;width:56px;height:56px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(26,98,212,0.4);border:none;transition:transform .2s,box-shadow .2s;}
+.chat-btn:hover{transform:scale(1.06);box-shadow:0 6px 28px rgba(26,98,212,0.5);}
+.chat-btn svg{width:24px;height:24px;fill:#fff;}
+.chat-window{position:fixed;bottom:96px;right:28px;z-index:999;width:360px;max-height:520px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);display:none;flex-direction:column;overflow:hidden;}
+.chat-window.open{display:flex;}
+.chat-header{background:var(--navy);padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem;}
+.chat-avatar{width:36px;height:36px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.chat-header-text h4{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;color:#fff;}
+.chat-header-text p{font-size:.72rem;color:#8FAFD8;}
+.chat-close{margin-left:auto;background:none;border:none;color:#8FAFD8;cursor:pointer;font-size:1.2rem;line-height:1;}
+.chat-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;max-height:340px;}
+.chat-msg{max-width:85%;padding:.65rem .9rem;border-radius:12px;font-size:.82rem;line-height:1.55;}
+.chat-msg.bot{background:var(--bg-alt);color:var(--text);border-radius:4px 12px 12px 12px;}
+.chat-msg.user{background:var(--blue);color:#fff;border-radius:12px 4px 12px 12px;align-self:flex-end;}
+.chat-preq{padding:.75rem 1rem;border-top:1px solid var(--border-lt);display:flex;flex-direction:column;gap:.5rem;}
+.preq-label{font-size:.72rem;color:var(--muted);font-weight:600;}
+.preq-btns{display:flex;flex-direction:column;gap:.4rem;max-height:140px;overflow-y:auto;}
+.preq-btn{background:var(--bg-alt);border:1px solid var(--border);color:var(--navy);font-size:.79rem;padding:.5rem .75rem;border-radius:var(--radius);cursor:pointer;text-align:left;transition:background .2s,border-color .2s;}
+.preq-btn:hover{background:var(--blue-lt);border-color:var(--blue-mid);}
+
+/* SEARCH HIGHLIGHT */
+.search-highlight{outline:3px solid var(--blue);outline-offset:8px;border-radius:var(--radius);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .hero-inner,.why-grid,.join-inner,.contact-grid,.products-grid{grid-template-columns:1fr;gap:2rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:1.25rem 5%;gap:1rem;z-index:99;}
+  .search-card{margin-top:1.5rem;}
+  footer{flex-direction:column;text-align:center;}
+  .chat-window{width:calc(100vw - 40px);right:20px;}
+  .product-features{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr;}
+}
+
+/* FADE ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="logo-area" href="#">
+<img alt="FerroByte Technologies" class="logo-img" src="data:image/jpeg;base64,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" style="height:70px;width:auto;object-fit:contain;filter:contrast(1.15) brightness(0.95);"/>
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#services">Services</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#why">Why Us</a></li>
+<li><a href="#cases">Cases</a></li>
+<li><a href="#join">Careers</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a class="nav-cta" href="#contact">Book Consultation</a></li>
+</ul>
+<button aria-label="Toggle menu" class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<!-- HERO -->
+<section class="hero" data-search="netsuite erp cloud data implementation consulting services enterprise" id="home">
+<div class="hero-inner">
+<div>
+<div class="hero-badge">NetSuite · ERP · Cloud · Data Intelligence</div>
+<h1>NetSuite, Cloud &amp;<br/><span class="hl">Data-Driven ERP</span><br/>for Scalable Businesses</h1>
+<p class="hero-sub">FerroByte Technologies specializes in end-to-end NetSuite implementations, cloud infrastructure, and data-intensive ERP solutions—helping businesses manage complex operations and large datasets with ease.</p>
+<div class="hero-pos">"We don't just implement NetSuite—we ensure it performs at scale with your business data."</div>
+<div class="hero-ctas">
+<a class="btn-primary" href="#contact">Book Free Consultation</a>
+<a class="btn-ghost" href="#services">Explore Services →</a>
+</div>
+<div class="hero-stats">
+<div class="stat-item"><div class="stat-num">6<span>+</span></div><div class="stat-label">Core Service Areas</div></div>
+<div class="stat-item"><div class="stat-num">AWS <span>·</span> Azure <span>·</span> GCP</div><div class="stat-label">Cloud Platforms</div></div>
+<div class="stat-item"><div class="stat-num">End<span>-to-</span>End</div><div class="stat-label">Implementation</div></div>
+</div>
+</div>
+<div class="search-card">
+<h3>🔍 Search FerroByte</h3>
+<div class="search-wrap">
+<input id="heroSearch" placeholder="e.g. WMS, NetSuite, Cloud..." type="text"/>
+<button class="search-btn" onclick="doSearch()">Search</button>
+</div>
+<div class="search-results" id="searchResults"></div>
+<div class="quick-searches">
+<span class="qs-tag" onclick="quickSearch('NetSuite')">NetSuite</span>
+<span class="qs-tag" onclick="quickSearch('WMS')">WMS App</span>
+<span class="qs-tag" onclick="quickSearch('Cloud')">Cloud</span>
+<span class="qs-tag" onclick="quickSearch('SuiteApps')">SuiteApps</span>
+<span class="qs-tag" onclick="quickSearch('Integration')">Integration</span>
+<span class="qs-tag" onclick="quickSearch('Consulting')">Consulting</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICES -->
+<section class="services-wrap section-pad" data-search="services netsuite erp consulting crm cloud integration automation advisory scripting suiteapp worldwide support" id="services">
+<div class="section-header fade-up">
+<span class="section-tag">Core Services</span>
+<h2>Everything your enterprise needs to scale</h2>
+<p>Comprehensive ERP, cloud, and data services delivered end-to-end—from strategy to implementation to ongoing support.</p>
+</div>
+<div class="services-grid">
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="svc-card fade-up">
+<div class="svc-icon">🔷</div>
+<h3>NetSuite End-to-End Implementation</h3>
+<ul class="svc-list">
+<li>Requirement analysis &amp; solution design</li>
+<li>Full NetSuite setup &amp; configuration</li>
+<li>Customization &amp; module development</li>
+<li>Data migration including large datasets</li>
+<li>Workflow automation &amp; user training</li>
+</ul>
+<div class="outcome-tag">✔ Fully optimized NetSuite system for performance &amp; scalability</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">📦</div>
+<h3>Warehouse Management (WMS)</h3>
+<ul class="svc-list">
+<li>Inventory &amp; stock visibility</li>
+<li>Order processing &amp; fulfillment</li>
+<li>Multi-warehouse tracking</li>
+<li>Barcode &amp; automation integration</li>
+</ul>
+<div class="outcome-tag">✔ Efficient warehouse operations with real-time control</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">🛍️</div>
+<h3>SuiteApp Development</h3>
+<ul class="svc-list">
+<li>Custom SuiteApp design &amp; build</li>
+<li>SuiteCloud platform development</li>
+<li>SuiteApp publishing &amp; deployment</li>
+<li>Version management &amp; updates</li>
+</ul>
+<div class="outcome-tag">✔ Scalable apps built on NetSuite's native platform</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">📊</div>
+<h3>Data Management &amp; Large Dataset Handling</h3>
+<ul class="svc-list">
+<li>High-volume transactional data in NetSuite</li>
+<li>Data migration from legacy systems</li>
+<li>Data cleansing, transformation &amp; validation</li>
+<li>Reporting &amp; analytics enablement</li>
+</ul>
+<div class="outcome-tag">✔ Fast, accurate, scalable data systems</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">🔗</div>
+<h3>Third-Party Integrations</h3>
+<ul class="svc-list">
+<li>CRM, e-commerce &amp; payment integrations</li>
+<li>API development &amp; middleware solutions</li>
+<li>Real-time data synchronization</li>
+</ul>
+<div class="outcome-tag">✔ Connected systems with seamless data flow</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">🎯</div>
+<h3>Business Advisory</h3>
+<ul class="svc-list">
+<li>Technology roadmap &amp; strategy planning</li>
+<li>Digital transformation consulting</li>
+<li>System audit &amp; gap analysis</li>
+<li>ROI-driven ERP solution design</li>
+</ul>
+<div class="outcome-tag">✔ Informed decisions aligned to your business goals</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">📋</div>
+<h3>NetSuite ERP Consulting</h3>
+<ul class="svc-list">
+<li>ERP selection &amp; vendor evaluation</li>
+<li>Process re-engineering &amp; fit analysis</li>
+<li>NetSuite module strategy</li>
+<li>Performance review &amp; optimization</li>
+</ul>
+<div class="outcome-tag">✔ Right ERP, right processes, right outcomes</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">🤝</div>
+<h3>NetSuite CRM Solutions</h3>
+<ul class="svc-list">
+<li>CRM configuration &amp; customization</li>
+<li>Sales pipeline &amp; lead management</li>
+<li>Customer interaction tracking</li>
+<li>CRM-ERP data synchronization</li>
+</ul>
+<div class="outcome-tag">✔ Unified customer data driving better relationships</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">💻</div>
+<h3>Scripting &amp; Development</h3>
+<ul class="svc-list">
+<li>SuiteScript 1.0 &amp; 2.x development</li>
+<li>Custom workflows &amp; automation scripts</li>
+<li>Saved searches &amp; formula scripting</li>
+<li>RESTlet &amp; web services development</li>
+</ul>
+<div class="outcome-tag">✔ Tailored NetSuite behavior for your unique processes</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">☁️</div>
+<h3>Cloud Solutions</h3>
+<ul class="svc-list">
+<li>Cloud migration: AWS, Azure, GCP</li>
+<li>Infrastructure architecture &amp; deployment</li>
+<li>Performance tuning &amp; cost optimization</li>
+<li>Backup, security &amp; disaster recovery</li>
+</ul>
+<div class="outcome-tag">✔ Reliable and scalable cloud environment</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">⚙️</div>
+<h3>Business Automation &amp; Analytics</h3>
+<ul class="svc-list">
+<li>Workflow automation</li>
+<li>Custom dashboards &amp; reporting</li>
+<li>Business intelligence solutions</li>
+</ul>
+<div class="outcome-tag">✔ Data-driven decisions, reduced manual effort</div>
+</div><div class="svc-card fade-up">
+<div class="svc-icon">🌍</div>
+<h3>Worldwide Support Solutions</h3>
+<ul class="svc-list">
+<li>24/7 technical support &amp; helpdesk</li>
+<li>Post-implementation managed services</li>
+<li>Global client onboarding</li>
+<li>Remote &amp; on-site support delivery</li>
+</ul>
+<div class="outcome-tag">✔ Always-on support wherever your business operates</div>
+</div></div>
+</section>
+<!-- PRODUCTS -->
+<section class="products-wrap section-pad" data-search="products warehouse management wms app suiteapps pos hr intranet scheduler crm application" id="products">
+<div class="section-header fade-up">
+<span class="section-tag">Our Products</span>
+<h2>Ready-to-deploy apps built by FerroByte</h2>
+<p>Purpose-built SuiteApps and enterprise applications developed in-house—designed for performance, flexibility, and rapid deployment.</p>
+</div>
+<div class="products-grid max-w">
+<div class="product-main fade-up">
+<span class="ptag">Flagship Product</span>
+<h3>FerroByte Warehouse Management System</h3>
+<p>Our proprietary WMS application is ready to deploy for businesses of any scale. Built from the ground up to handle the demands of complex, multi-warehouse operations with real-time data accuracy and ease of use.</p>
+<div class="product-features">
+<div class="pf-item">High flexibility &amp; configurability</div>
+<div class="pf-item">Exceptional performance</div>
+<div class="pf-item">Handles large datasets</div>
+<div class="pf-item">Multi-warehouse support</div>
+<div class="pf-item">Easy to set up</div>
+<div class="pf-item">Intuitive, easy to use</div>
+<div class="pf-item">NetSuite native integration</div>
+<div class="pf-item">Real-time inventory tracking</div>
+</div>
+<br/>
+<a class="btn-primary" href="#contact" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);margin-top:.5rem;">Request a Demo →</a>
+</div>
+<div class="suiteapps-grid fade-up">
+<div class="suiteapp-card">
+<div class="sa-icon">🛒</div>
+<div class="sa-text"><h4>Point of Sale (POS) SuiteApp</h4><p>Fully integrated POS built for NetSuite — real-time sync, offline capability, and easy installation.</p></div>
+</div>
+<div class="suiteapp-card">
+<div class="sa-icon">👥</div>
+<div class="sa-text"><h4>CRM (CSM) SuiteApp</h4><p>Customer &amp; case management module extending NetSuite CRM with advanced service workflows.</p></div>
+</div>
+<div class="suiteapp-card">
+<div class="sa-icon">🧑‍💼</div>
+<div class="sa-text"><h4>HR Module SuiteApp</h4><p>Human resources management within NetSuite — payroll, leave, onboarding and employee records.</p></div>
+</div>
+<div class="suiteapp-card">
+<div class="sa-icon">🏢</div>
+<div class="sa-text"><h4>Intranet SuiteApp</h4><p>Organization-wide resource hub for internal communications, documents, and team collaboration.</p></div>
+</div>
+<div class="suiteapp-card">
+<div class="sa-icon">📅</div>
+<div class="sa-text"><h4>Scheduler Application</h4><p>Advanced scheduling and task automation for NetSuite processes — reduce manual scheduling effort.</p></div>
+</div>
+<div class="suiteapp-card">
+<div class="sa-icon">🔌</div>
+<div class="sa-text"><h4>Built-in Third-Party Integrations</h4><p>Pre-built connectors for popular platforms — install in minutes, no complex setup required.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- WHY CHOOSE -->
+<section class="why-wrap section-pad" data-search="why ferrobyte expertise experience performance scalable" id="why">
+<div class="why-grid max-w">
+<div class="why-left fade-up">
+<span class="section-tag">Why FerroByte</span>
+<h2>Built for <em>performance.</em><br/>Designed for <em>scale.</em></h2>
+<p>Our strength lies in delivering end-to-end implementations combined with deep data expertise — ensuring systems are not only functional, but optimized for your growth.</p>
+</div>
+<div class="why-items">
+<div class="why-item fade-up"><div class="check-circle">✓</div><div class="why-item-text"><strong>End-to-End NetSuite Expertise</strong><span>Full implementation lifecycle from scoping to post-launch support</span></div></div>
+<div class="why-item fade-up"><div class="check-circle">✓</div><div class="why-item-text"><strong>Large &amp; Complex Dataset Capability</strong><span>Specialized in high-volume, high-complexity data environments</span></div></div>
+<div class="why-item fade-up"><div class="check-circle">✓</div><div class="why-item-text"><strong>Proprietary Products Ready to Deploy</strong><span>Our own WMS and SuiteApps — tested, refined, and immediately deployable</span></div></div>
+<div class="why-item fade-up"><div class="check-circle">✓</div><div class="why-item-text"><strong>ERP, WMS &amp; Integration Experience</strong><span>Proven track record connecting enterprise systems seamlessly</span></div></div>
+<div class="why-item fade-up"><div class="check-circle">✓</div><div class="why-item-text"><strong>Worldwide Support Solutions</strong><span>Global delivery capability with 24/7 managed services</span></div></div>
+</div>
+</div>
+</section>
+<!-- USE CASES -->
+<section class="section-pad" data-search="use cases results clients implementation migration integration warehouse" id="cases">
+<div class="section-header fade-up">
+<span class="section-tag">Use Cases</span>
+<h2>Real results, proven impact</h2>
+<p>A snapshot of the transformations we've delivered for our clients.</p>
+</div>
+<div class="cases-grid max-w">
+<div class="case-card fade-up"><span class="case-num">Case 01</span><h3>Large-Scale NetSuite Implementation</h3><p>Migrated high-volume business data into NetSuite for a complex enterprise.</p><span class="result-pill">Improved performance &amp; centralized data</span></div>
+<div class="case-card fade-up"><span class="case-num">Case 02</span><h3>Data Migration &amp; Optimization</h3><p>Cleaned and migrated legacy data from fragmented systems.</p><span class="result-pill">Accurate reporting &amp; faster processing</span></div>
+<div class="case-card fade-up"><span class="case-num">Case 03</span><h3>Warehouse &amp; ERP Integration</h3><p>Connected WMS with NetSuite for a multi-location business.</p><span class="result-pill">Real-time inventory tracking</span></div>
+<div class="case-card fade-up"><span class="case-num">Case 04</span><h3>Multi-System Integration</h3><p>Integrated ERP, CRM, and payment systems into one connected ecosystem.</p><span class="result-pill">Seamless business operations</span></div>
+</div>
+</section>
+<!-- ABOUT -->
+<section class="about-wrap section-pad" data-search="about ferrobyte technologies company erp cloud data partner" id="about">
+<div class="about-inner">
+<span class="section-tag fade-up">About FerroByte</span>
+<h2 class="fade-up">Powering NetSuite with<br/><em>Scalable Data</em> &amp; Cloud Solutions</h2>
+<p class="about-body fade-up">FerroByte Technologies Pvt Ltd is a technology partner specializing in NetSuite, ERP systems, cloud infrastructure, and data-driven solutions. We help businesses transition from fragmented systems to integrated platforms capable of handling large-scale data and complex operations.</p>
+<div class="expertise-box fade-up">
+<h3>Our Expertise in Data-Intensive Systems</h3>
+<p>We specialize in handling large datasets, complex workflows, and high-volume transactions within NetSuite and ERP systems—ensuring performance, reliability, and scalability at every layer of your business stack.</p>
+</div>
+<div class="taglines fade-up">
+<div class="tagline-item">"Where ERP Meets Data Intelligence"</div>
+<div class="tagline-item">"Built for Scale. Designed for Data."</div>
+<div class="tagline-item">"From Implementation to Data Optimization"</div>
+</div>
+</div>
+</section>
+<!-- POSITIONING BANNER -->
+<div class="pos-banner">
+<blockquote>"We don't just implement NetSuite — we ensure it <em>performs at scale</em> with your business data."</blockquote>
+</div>
+<!-- JOIN US -->
+<section class="join-wrap section-pad" data-search="careers join us jobs hiring team work environment" id="join">
+<div class="join-inner max-w">
+<div class="join-left fade-up">
+<span class="section-tag">Join Our Team</span>
+<h2>Build the future of <em>enterprise tech</em> with us</h2>
+<p>At FerroByte, we believe great technology is built by great people in a great environment. We're a team of passionate problem-solvers who love what we do—and we make sure that shows every single day.</p>
+<div class="join-perks">
+<div class="perk"><div class="perk-icon">🤝</div><div class="perk-text"><strong>Collaborative &amp; Friendly Culture</strong><span>Open doors, open minds — ideas are welcomed from everyone at every level</span></div></div>
+<div class="perk"><div class="perk-icon">🚀</div><div class="perk-text"><strong>Grow Fast, Learn Faster</strong><span>Work on cutting-edge NetSuite and cloud projects that challenge and sharpen you</span></div></div>
+<div class="perk"><div class="perk-icon">🎯</div><div class="perk-text"><strong>Ownership &amp; Impact</strong><span>Your work directly shapes the product and our clients' success</span></div></div>
+<div class="perk"><div class="perk-icon">🏆</div><div class="perk-text"><strong>Celebrate Wins Together</strong><span>We recognize hard work, celebrate milestones, and grow as one team</span></div></div>
+<div class="perk"><div class="perk-icon">🌍</div><div class="perk-text"><strong>Exposure to Global Projects</strong><span>Work with clients and teams across the world from Hyderabad</span></div></div>
+</div>
+</div>
+<div class="fade-up">
+<div class="join-cta-card">
+<h3>We're Growing — Come Join Us! 🎉</h3>
+<p>We're always looking for talented folks who are passionate about NetSuite, ERP, cloud, and enterprise software. If that's you, we'd love to talk.</p>
+<div class="openings-list">
+<div class="opening"><span>NetSuite Developer</span><span class="badge">Open</span></div>
+<div class="opening"><span>SuiteApp Developer</span><span class="badge">Open</span></div>
+<div class="opening"><span>ERP Consultant</span><span class="badge">Open</span></div>
+<div class="opening"><span>Cloud Solutions Engineer</span><span class="badge">Open</span></div>
+<div class="opening"><span>Data Migration Specialist</span><span class="badge">Open</span></div>
+</div>
+<a class="btn-primary" href="mailto:info@ferrobyte.com?subject=Career Opportunity at FerroByte" style="display:block;text-align:center;">Send Us Your Resume →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="contact-wrap section-pad" data-search="contact address phone email hyderabad lokesh puli office" id="contact">
+<div class="contact-grid max-w">
+<div class="contact-info fade-up">
+<span class="section-tag">Get in Touch</span>
+<h2>Let's talk about your next big project</h2>
+<p>Ready to transform your operations with NetSuite, cloud, or a custom ERP solution? Reach out — our team is here to help.</p>
+<div class="contact-details">
+<div class="cd-item">
+<div class="cd-icon">👤</div>
+<div class="cd-text"><strong>Contact Person</strong><span>Lokesh Puli</span></div>
+</div>
+<div class="cd-item">
+<div class="cd-icon">📞</div>
+<div class="cd-text"><strong>Phone</strong><a href="tel:+918790639573">+91 87906 39573</a></div>
+</div>
+<div class="cd-item">
+<div class="cd-icon">✉️</div>
+<div class="cd-text"><strong>Email</strong><a href="mailto:info@ferrobyte.com">info@ferrobyte.com</a></div>
+</div>
+<div class="cd-item">
+<div class="cd-icon">🏢</div>
+<div class="cd-text">
+<strong>FerroByte Technologies Private Limited</strong>
+<span>WorkFlo Hitex Bizness Square, 4th Floor,<br/>Unit No 405–411, H.No.1-98/3/5/23 to 27,<br/>Madhapur, Serlingampally Mandal,<br/>Hyderabad, Telangana, India – 500081</span>
+</div>
+</div>
+</div>
+</div>
+<div class="contact-form-card fade-up">
+<h3>Send us a message</h3>
+<div class="form-row">
+<div class="form-group"><label>First Name</label><input placeholder="Rajesh" type="text"/></div>
+<div class="form-group"><label>Last Name</label><input placeholder="Kumar" type="text"/></div>
+</div>
+<div class="form-group"><label>Email Address</label><input placeholder="you@company.com" type="email"/></div>
+<div class="form-group"><label>Phone</label><input placeholder="+91 ..." type="tel"/></div>
+<div class="form-group"><label>I'm interested in</label>
+<select>
+<option>NetSuite Implementation</option>
+<option>WMS Application</option>
+<option>SuiteApp Development</option>
+<option>Cloud Solutions</option>
+<option>Business Advisory</option>
+<option>ERP Consulting</option>
+<option>Data Migration</option>
+<option>Other</option>
+</select>
+</div>
+<div class="form-group"><label>Message</label><textarea placeholder="Tell us about your project or challenge..."></textarea></div>
+<button class="form-submit" onclick="handleFormSubmit()">Send Message</button>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div>
+<div class="footer-logo">Ferro<span>Byte</span> Technologies</div>
+<div class="footer-tagline">Where ERP Meets Data Intelligence</div>
+</div>
+<p>© 2025 FerroByte Technologies Pvt Ltd. All rights reserved.</p>
+<ul class="footer-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#join">Careers</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="mailto:info@ferrobyte.com">info@ferrobyte.com</a></li>
+</ul>
+</footer>
+<!-- CHATBOT -->
+<button aria-label="Open chat assistant" class="chat-btn" id="chatBtn">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path></svg>
+</button>
+<div class="chat-window" id="chatWindow">
+<div class="chat-header">
+<div class="chat-avatar">🤖</div>
+<div class="chat-header-text">
+<h4>FerroByte Assistant</h4>
+<p>Ask me anything about our services</p>
+</div>
+<button class="chat-close" id="chatClose">✕</button>
+</div>
+<div class="chat-body" id="chatBody">
+<div class="chat-msg bot">Hi! 👋 I'm FerroByte's virtual assistant. Select a question below or ask me anything about our services!</div>
+</div>
+<div class="chat-preq">
+<span class="preq-label">Quick Questions:</span>
+<div class="preq-btns" id="preqBtns"></div>
+</div>
+</div>
+<script>
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
+// SCROLL FADE
+const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*60);});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// SEARCH DATA
+const searchSections=[
+  {id:'home',keywords:'netsuite erp cloud data implementation consulting services enterprise homepage',label:'Home / Overview'},
+  {id:'services',keywords:'services netsuite erp consulting crm cloud integration automation advisory scripting suiteapp worldwide support implementation',label:'Services'},
+  {id:'products',keywords:'products warehouse management wms app suiteapps pos hr intranet scheduler crm built application deploy',label:'Our Products'},
+  {id:'why',keywords:'why ferrobyte expertise experience performance scalable data choose',label:'Why Choose FerroByte'},
+  {id:'cases',keywords:'use cases results clients implementation migration integration warehouse case study',label:'Use Cases'},
+  {id:'about',keywords:'about ferrobyte technologies company erp cloud data partner pvt ltd',label:'About Us'},
+  {id:'join',keywords:'careers join us jobs hiring team work environment developer consultant engineer',label:'Careers / Join Us'},
+  {id:'contact',keywords:'contact address phone email hyderabad lokesh puli office consultation',label:'Contact Us'},
+];
+
+function doSearch(){
+  const q=document.getElementById('heroSearch').value.trim().toLowerCase();
+  if(!q){document.getElementById('searchResults').innerHTML='<span style="color:#c0392b">Please enter a search term.</span>';return;}
+  const matches=searchSections.filter(s=>s.keywords.includes(q)||q.split(' ').some(w=>w.length>2&&s.keywords.includes(w)));
+  const res=document.getElementById('searchResults');
+  if(matches.length===0){
+    res.innerHTML='<span style="color:#c0392b">No results found. Contact us: <a href="mailto:info@ferrobyte.com" style="color:#1862D4">info@ferrobyte.com</a> or <a href="tel:+918790639573" style="color:#1862D4">+91 87906 39573</a></span>';
+  } else {
+    res.innerHTML='Found: '+matches.map(m=>`<a href="#${m.id}" style="color:#1862D4;font-weight:600;margin-right:8px">${m.label}</a>`).join('');
+    document.getElementById(matches[0].id).scrollIntoView({behavior:'smooth',block:'start'});
+    const el=document.getElementById(matches[0].id);
+    el.classList.add('search-highlight');
+    setTimeout(()=>el.classList.remove('search-highlight'),2500);
+  }
+}
+function quickSearch(q){document.getElementById('heroSearch').value=q;doSearch();}
+document.getElementById('heroSearch').addEventListener('keypress',e=>{if(e.key==='Enter')doSearch();});
+
+// CHATBOT Q&A
+const qaData=[
+  {q:'What services do you offer?',a:'We offer 12 core services including NetSuite Implementation, Business Advisory, ERP & CRM Consulting, Scripting & Development, SuiteApp Development, Cloud Solutions (AWS/Azure/GCP), Data Management, WMS, Third-Party Integrations, Business Automation, and Worldwide Support. <a href="#services" style="color:#1862D4">See all services →</a>'},
+  {q:'Do you have your own WMS app?',a:'Yes! FerroByte has a proprietary Warehouse Management System (WMS) ready to deploy. It handles large datasets, supports multiple warehouses, is highly flexible, and integrates natively with NetSuite. Easy to set up and use. <a href="#products" style="color:#1862D4">Learn more →</a>'},
+  {q:'What SuiteApps do you offer?',a:'We have several SuiteApps: POS, CRM/CSM, HR Module, Intranet (organizational resources), Scheduler Application, and Built-in Third-Party Integrations — all easy to install on NetSuite. <a href="#products" style="color:#1862D4">View all products →</a>'},
+  {q:'How do I contact FerroByte?',a:'📞 Call Lokesh Puli: <strong>+91 87906 39573</strong><br/>✉️ Email: <strong>info@ferrobyte.com</strong><br/>🏢 Office: WorkFlo Hitex, Madhapur, Hyderabad 500081. <a href="#contact" style="color:#1862D4">Visit Contact section →</a>'},
+  {q:'Where is FerroByte located?',a:'We are based in Hyderabad, Telangana, India — WorkFlo Hitex Bizness Square, 4th Floor, Unit 405–411, Madhapur, Serlingampally Mandal, Hyderabad 500081.'},
+  {q:'What is NetSuite?',a:'NetSuite is a leading cloud-based ERP platform used by thousands of businesses worldwide. FerroByte specializes in end-to-end NetSuite implementation, customization, scripting, CRM, SuiteApp development, and optimization.'},
+  {q:'Do you provide worldwide support?',a:'Yes! FerroByte offers Worldwide Support Solutions — including 24/7 technical support, post-implementation managed services, and global client onboarding from our Hyderabad base.'},
+  {q:'Are you hiring?',a:'Yes! We\'re growing and looking for NetSuite Developers, SuiteApp Developers, ERP Consultants, Cloud Engineers, and Data Migration Specialists. Email your resume to <a href="mailto:info@ferrobyte.com" style="color:#1862D4">info@ferrobyte.com</a>. <a href="#join" style="color:#1862D4">See openings →</a>'},
+  {q:'How do I get started?',a:'Easy! Book a <strong>free consultation</strong> with us. Email <a href="mailto:info@ferrobyte.com" style="color:#1862D4">info@ferrobyte.com</a> or call Lokesh at <a href="tel:+918790639573" style="color:#1862D4">+91 87906 39573</a>. We\'ll understand your needs and recommend the right solution.'},
+];
+
+const chatBody=document.getElementById('chatBody');
+const preqBtns=document.getElementById('preqBtns');
+
+qaData.forEach(qa=>{
+  const btn=document.createElement('button');
+  btn.className='preq-btn';
+  btn.textContent=qa.q;
+  btn.addEventListener('click',()=>{
+    addMsg(qa.q,'user');
+    setTimeout(()=>addMsg(qa.a,'bot'),400);
+  });
+  preqBtns.appendChild(btn);
+});
+
+function addMsg(text,type){
+  const d=document.createElement('div');
+  d.className='chat-msg '+type;
+  d.innerHTML=text;
+  chatBody.appendChild(d);
+  chatBody.scrollTop=chatBody.scrollHeight;
+}
+
+document.getElementById('chatBtn').addEventListener('click',()=>{
+  document.getElementById('chatWindow').classList.toggle('open');
+});
+document.getElementById('chatClose').addEventListener('click',()=>{
+  document.getElementById('chatWindow').classList.remove('open');
+});
+
+// FORM SUBMIT
+function handleFormSubmit(){
+  alert('Thank you for reaching out! We will get back to you within 24 hours.\n\nFor urgent matters, please contact:\nLokesh Puli: +91 87906 39573\nEmail: info@ferrobyte.com');
+}
+</script>
+</body>
+</html>
